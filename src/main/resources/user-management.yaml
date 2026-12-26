@@ -1,0 +1,158 @@
+openapi: 3.0.0
+
+info:
+  title: Turf Wars API
+  version: 1.0.0
+
+servers:
+  - url: https://localhost:8080/api/v1
+
+paths:
+  /users/login:
+    post:
+      operationId: login
+      tags:
+        - UserManagement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/UsernameLoginRequestBody'
+                - $ref: '#/components/schemas/EmailLoginRequestBody'
+      responses:
+        200:
+          $ref: '#/components/responses/LoginResponse'
+        400:
+          $ref: '#/components/responses/ErrorResponse'
+        401:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /users/register:
+    post:
+      operationId: registerUser
+      tags:
+        - UserManagement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterUserRequestBody'
+      responses:
+        200:
+          $ref: '#/components/responses/RegisterUserResponse'
+        400:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /users/settings:
+    get:
+      operationId: getUserSettings
+      tags:
+        - UserManagement
+      responses:
+        200:
+          $ref: '#/components/responses/GetUserSettingsResponse'
+        400:
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      operationId: setUserSettings
+      tags:
+        - UserManagement
+      responses:
+        200:
+          $ref: '#/components/responses/GetUserSettingsResponse'
+        400:
+          $ref: '#/components/responses/ErrorResponse'
+
+
+
+components:
+  schemas:
+    UsernameLoginRequestBody:
+      description: The body of the login request using username
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    EmailLoginRequestBody:
+      description: The body of the login request using email
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    RegisterUserRequestBody:
+      description: The body of the registration request
+      type: object
+      required:
+        - email
+        - username
+        - password
+      properties:
+        email:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+
+  responses:
+    LoginResponse:
+      description: Response for login request
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - accessToken
+            properties:
+              accessToken:
+                type: string
+
+    RegisterUserResponse:
+      description: Response for registration request
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - accessToken
+            properties:
+              accessToken:
+                type: string
+
+    GetUserSettingsResponse:
+      description: Response for getting user settings request
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - bio
+            properties:
+              bio:
+                type: string
+
+
+    ErrorResponse:
+      description: Response for failed requests
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - errorMessage
+            properties:
+              errorMessage:
+                type: string
